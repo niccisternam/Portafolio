@@ -11,5 +11,3 @@ Puedes visitar mi portafolio aquí:
 * CSS3
 * JavaScript
 
----
-📩 **Contacto:** www.linkedin.com/in/nicolás-cisterna-mena-1a683139a
