@@ -18,8 +18,10 @@ function syncThemeButton() {
     themeColorMeta.setAttribute("content", isLight ? "#f8fafc" : "#0b0f14");
   }
   if (!themeToggle) return;
-  themeToggle.textContent = isLight ? "Oscuro" : "Claro";
+  const label = isLight ? "Cambiar a modo oscuro" : "Cambiar a modo claro";
   themeToggle.setAttribute("aria-pressed", String(isLight));
+  themeToggle.setAttribute("aria-label", label);
+  themeToggle.setAttribute("title", label);
 }
 
 themeToggle?.addEventListener("click", () => {
