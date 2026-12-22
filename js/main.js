@@ -2,6 +2,14 @@ const themeToggle = document.querySelector("#theme-toggle");
 const stackFilters = document.querySelector("#stack-filters");
 const featuredEl = document.querySelector("#featured-project");
 const gridEl = document.querySelector("#projects-grid");
+const lightbox = document.querySelector("#lightbox");
+const lightboxImg = document.querySelector("#lightbox-img");
+const lightboxTitle = document.querySelector("#lightbox-title");
+const lightboxStage = document.querySelector("#lightbox-stage");
+const lightboxZoomBtn = document.querySelector("#lightbox-zoom");
+const lightboxCloseBtn = document.querySelector("#lightbox-close");
+
+let lastFocusedTrigger = null;
 
 function syncThemeButton() {
   const isLight = document.documentElement.getAttribute("data-theme") === "light";
@@ -111,6 +119,73 @@ function createLinks(project) {
   return links;
 }
 
+function setLightboxZoom(zoomed) {
+  if (!lightboxStage || !lightboxZoomBtn) return;
+  lightboxStage.classList.toggle("is-zoomed", zoomed);
+  lightboxZoomBtn.textContent = zoomed ? "Ajustar −" : "Acercar +";
+  lightboxZoomBtn.setAttribute("aria-pressed", String(zoomed));
+}
+
+function openLightbox(src, title, triggerEl) {
+  if (!lightbox || !lightboxImg || !lightboxTitle) return;
+  lastFocusedTrigger = triggerEl || null;
+  lightboxImg.src = src;
+  lightboxImg.alt = title || "Diagrama ampliado";
+  lightboxTitle.textContent = title || "Vista ampliada";
+  setLightboxZoom(false);
+  if (lightboxStage) {
+    lightboxStage.scrollTop = 0;
+    lightboxStage.scrollLeft = 0;
+  }
+  lightbox.classList.add("is-open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  lightboxCloseBtn?.focus();
+}
+
+function closeLightbox() {
+  if (!lightbox || !lightbox.classList.contains("is-open")) return;
+  lightbox.classList.remove("is-open");
+  lightbox.setAttribute("aria-hidden", "true");
+  setLightboxZoom(false);
+  document.body.style.overflow = "";
+  lastFocusedTrigger?.focus();
+  lastFocusedTrigger = null;
+}
+
+lightboxCloseBtn?.addEventListener("click", closeLightbox);
+lightboxZoomBtn?.addEventListener("click", () => {
+  const isZoomed = lightboxStage?.classList.contains("is-zoomed");
+  setLightboxZoom(!isZoomed);
+});
+lightboxImg?.addEventListener("click", () => {
+  const isZoomed = lightboxStage?.classList.contains("is-zoomed");
+  setLightboxZoom(!isZoomed);
+});
+lightbox?.addEventListener("click", (e) => {
+  if (e.target === lightbox) closeLightbox();
+});
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") closeLightbox();
+});
+
+function createZoomableImage(img, title, onError) {
+  const btn = document.createElement("button");
+  btn.type = "button";
+  btn.className = "zoom-trigger";
+  btn.setAttribute("aria-label", `Ampliar diagrama: ${title || "Proyecto"}`);
+
+  const hint = document.createElement("span");
+  hint.className = "zoom-hint";
+  hint.setAttribute("aria-hidden", "true");
+  hint.textContent = "Ampliar";
+
+  img.addEventListener("error", () => onError(btn));
+  btn.addEventListener("click", () => openLightbox(img.src, title, btn));
+  btn.append(img, hint);
+  return btn;
+}
+
 function buildFeaturedCard(project) {
   const article = document.createElement("article");
   article.className = "featured-card";
@@ -128,10 +203,10 @@ function buildFeaturedCard(project) {
     const img = document.createElement("img");
     img.src = imgSrc;
     img.alt = project.title || "Diagrama del proyecto";
-    img.addEventListener("error", () => {
-      img.replaceWith(createVisualPlaceholder(project));
+    const trigger = createZoomableImage(img, project.title, (el) => {
+      el.replaceWith(createVisualPlaceholder(project));
     });
-    visual.appendChild(img);
+    visual.appendChild(trigger);
   } else {
     visual.appendChild(createVisualPlaceholder(project));
   }
@@ -165,13 +240,16 @@ function buildProjectCard(project) {
 
   const imgSrc = sanitizeImagePath(project.image);
   if (imgSrc) {
+    const media = document.createElement("div");
+    media.className = "card-media";
     const img = document.createElement("img");
     img.className = "card-img";
     img.src = imgSrc;
     img.alt = project.title || "Imagen del proyecto";
     img.loading = "lazy";
-    img.addEventListener("error", () => img.remove());
-    article.appendChild(img);
+    const trigger = createZoomableImage(img, project.title, () => media.remove());
+    media.appendChild(trigger);
+    article.appendChild(media);
   }
 
   const eyebrow = document.createElement("p");

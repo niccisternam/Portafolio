@@ -605,18 +605,73 @@ h3 {
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: cover;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.card-img {
+.card-media {
+  position: relative;
   border-radius: 9px;
   border: 1px solid var(--border);
   margin-bottom: 0.95rem;
+  overflow: hidden;
+  background: var(--surface-sub);
+}
+
+.zoom-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+  text-align: left;
+}
+
+.zoom-trigger:hover img,
+.zoom-trigger:focus-visible img {
+  transform: scale(1.025);
+}
+
+.zoom-hint {
+  position: absolute;
+  right: 0.65rem;
+  bottom: 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 20, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #e6edf3;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.zoom-trigger:hover .zoom-hint,
+.zoom-trigger:focus-visible .zoom-hint {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (hover: none) {
+  .zoom-hint {
+    opacity: 0.9;
+    transform: none;
+  }
 }
 
 .badge-status {
   position: absolute;
   top: 0.7rem;
   right: 0.7rem;
+  z-index: 2;
+  pointer-events: none;
   font-size: 0.74rem;
   font-weight: 600;
   padding: 0.22rem 0.62rem;
@@ -785,4 +840,146 @@ h3 {
 
 .footer-row a:hover {
   color: var(--text);
+}
+
+/* Lightbox / Zoom de diagramas */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+  background: rgba(6, 10, 16, 0.82);
+  backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.22s ease, visibility 0.22s ease;
+}
+
+.lightbox.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.lightbox-panel {
+  width: min(94vw, 1140px);
+  max-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  transform: scale(0.92) translateY(10px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox.is-open .lightbox-panel {
+  transform: scale(1) translateY(0);
+}
+
+.lightbox-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface-sub);
+  border-bottom: 1px solid var(--border);
+}
+
+.lightbox-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lightbox-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 0.32rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.lightbox-btn:hover {
+  border-color: var(--accent);
+}
+
+.lightbox-stage {
+  overflow: auto;
+  display: grid;
+  place-items: center;
+  padding: 0.85rem;
+  background: #0d131c;
+  max-height: calc(92vh - 54px);
+}
+
+.lightbox-img {
+  display: block;
+  width: 100%;
+  max-width: 1080px;
+  max-height: 78vh;
+  object-fit: contain;
+  border-radius: 6px;
+  cursor: zoom-in;
+  transition: width 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lightbox-stage.is-zoomed {
+  place-items: start;
+}
+
+.lightbox-stage.is-zoomed .lightbox-img {
+  width: 155%;
+  max-width: none;
+  max-height: none;
+  cursor: zoom-out;
+}
+
+@media (max-width: 640px) {
+  .lightbox {
+    padding: 0.65rem;
+  }
+
+  .lightbox-panel {
+    width: 100%;
+  }
+
+  .lightbox-bar {
+    padding: 0.65rem 0.75rem;
+  }
+
+  .lightbox-stage.is-zoomed .lightbox-img {
+    width: 190%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lightbox,
+  .lightbox-panel,
+  .lightbox-img,
+  .featured-visual img,
+  .card-img,
+  .zoom-hint {
+    transition: none;
+  }
 }
