@@ -24,11 +24,11 @@
   {
     "featured": false,
     "status": "Repositorio",
-    "category": "Aplicación Web",
+    "category": "Aplicación Web · SQL",
     "title": "Sistema Web — Documentos Tributarios",
-    "summary": "Sistema web orientado al procesamiento inteligente y centralización de documentos tributarios.",
-    "image": "",
-    "stack": ["Aplicación Web", "Procesamiento de documentos", "Centralización"],
+    "summary": "Sistema web para el procesamiento inteligente y centralización de documentos tributarios, con gestión de identidad y acceso, lotes de procesamiento, extracción y revisión validada.",
+    "image": "./assets/diagrams/documentos-tributarios-arch.svg",
+    "stack": ["Aplicación Web", "SQL", "Procesamiento Documental", "Extracción & Revisión"],
     "repoUrl": "https://github.com/niccisternam/Sistema-Web-para-el-Procesamiento-Inteligente-y-Centralizaci-n-de-Documentos-Tributarios",
     "demoUrl": ""
   }
