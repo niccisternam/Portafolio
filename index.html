@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nicolás Cisterna Mena · DevOps, Multi-Cloud &amp; Backend</title>
+  <meta name="description" content="Portafolio de Nicolás Cisterna Mena, Ingeniero en Informática enfocado en operaciones DevOps, Multi-Cloud (AWS, GCP, Azure), Terraform, CI/CD y backend en Java." />
+  <meta name="theme-color" content="#0b0f14" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_CL" />
+  <meta property="og:title" content="Nicolás Cisterna Mena · DevOps, Multi-Cloud &amp; Backend" />
+  <meta property="og:description" content="Ingeniero en Informática con experiencia práctica en operaciones DevOps, Multi-Cloud (AWS, GCP y Azure), Terraform, CI/CD y backend Java." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg" />
+  <script>
+    (() => {
+      const saved = localStorage.getItem("theme");
+      const preferred = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+      const theme = saved || preferred;
+      document.documentElement.setAttribute("data-theme", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", theme === "light" ? "#f8fafc" : "#0b0f14");
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top"><span class="brand-dot" aria-hidden="true"></span>Nicolás Cisterna</a>
+      <div class="nav-right">
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#experiencia">Experiencia</a>
+          <a href="#stack">Stack</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#formacion">Formación</a>
+          <a href="#contacto">Contacto</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar tema de color">Claro</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero-grid">
+      <div class="hero-copy">
+        <div class="status-pill">
+          <span class="status-dot" aria-hidden="true"></span>Abierto a oportunidades en DevOps, Cloud o Backend
+        </div>
+        <p class="eyebrow">Ingeniero en Informática · Multi-Cloud · DevOps · Java</p>
+        <h1>Nicolás Cisterna</h1>
+        <p class="subtitle">Operaciones DevOps, infraestructura como código y servicios backend.</p>
+        <p class="lead">
+          Ingeniero en Informática titulado en Duoc UC con experiencia práctica en operaciones DevOps y entornos Multi-Cloud
+          (AWS, GCP y Azure) en el sector público. Enfocado en Terraform, pipelines CI/CD, gestión de identidades (IAM),
+          monitoreo y administración de servidores Linux y Windows Server.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#proyectos">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6Z"/></svg>
+            Ver proyectos
+          </a>
+          <a class="btn ghost" href="./docs/cv_nc.pdf" download="Nicolas_Cisterna_Mena_CV.pdf">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+            Descargar CV
+          </a>
+        </div>
+        <div class="hero-meta">
+          <a href="https://github.com/niccisternam" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.75.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.41.36.78 1.07.78 2.15v3.19c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/in/nicolascisterna01" target="_blank" rel="noopener noreferrer">
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.79-1.49-4.09-3.48-4.09-1.6 0-2.32.88-2.72 1.5V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.02 1.86 2.51V19.5h3.38v-6.48Z"/></svg>
+            LinkedIn
+          </a>
+          <span>
+            <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+            Santiago, Chile
+          </span>
+        </div>
+      </div>
+
+      <aside class="code-card" aria-label="Resumen técnico en formato Terraform">
+        <div class="code-bar">
+          <span class="code-file">profile.tf</span>
+          <span class="code-lang">HCL</span>
+        </div>
+        <pre><code><span class="c"># Infraestructura, operaciones y backend</span>
+<span class="k">locals</span> {
+  <span class="v">engineer</span> = {
+    role     = <span class="s">"Ingeniero en Informática"</span>
+    clouds   = [<span class="s">"AWS"</span>, <span class="s">"GCP"</span>, <span class="s">"Azure"</span>]
+    iac_ci   = [<span class="s">"Terraform"</span>, <span class="s">"Docker"</span>, <span class="s">"CI/CD"</span>]
+    backend  = [<span class="s">"Java 25"</span>, <span class="s">"Spring Boot"</span>, <span class="s">"SQL"</span>]
+    systems  = [<span class="s">"Linux"</span>, <span class="s">"Windows Server"</span>]
+    location = <span class="s">"Santiago, Chile"</span>
+  }
+}</code></pre>
+      </aside>
+    </section>
+
+    <section id="experiencia" class="section">
+      <p class="eyebrow">Trayectoria profesional</p>
+      <h2>Experiencia</h2>
+
+      <div class="bento-grid bento-grid--exp">
+        <article class="bento-card bento-card--featured">
+          <div class="bento-head">
+            <div>
+              <h3>Practicante DevOps &amp; Cloud</h3>
+              <p class="bento-org">Dirección de Compras y Contratación Pública (ChileCompra) · Santiago, Chile</p>
+            </div>
+            <span class="bento-date">Sep 2026 — Dic 2026</span>
+          </div>
+          <ul class="bento-list">
+            <li>Aprovisioné y mantuve infraestructura en AWS para plataforma e-commerce (Magento) con AWS Service Catalog, CodeCommit y CodePipeline; modifiqué Terraform en Azure DevOps para redimensionamiento y actualización de versiones.</li>
+            <li>Administré identidades y permisos Multi-Cloud: Active Directory, sincronización con Azure Entra ID y asignación de roles en GCP IAM y AWS IAM Identity Center.</li>
+            <li>Diagnostiqué y resolví incidencias críticas en Linux y Windows Server (HTTP 502 en Nginx, Apache y PHP, saturación de discos y actualizaciones de PHP para mitigar vulnerabilidades).</li>
+            <li>Implementé monitoreo de IIS y Application Pools vía GCP IAP con scripts PowerShell en JSON hacia BigQuery y Data Studio.</li>
+            <li>Validé pipelines en Azure DevOps para pasos a producción y ejecuté cargas de datos en SQL Server (Desarrollo, Pre-producción y Producción).</li>
+          </ul>
+          <div class="tags">
+            <span>AWS</span><span>GCP</span><span>Entra ID</span><span>Terraform</span><span>Azure DevOps</span><span>PowerShell</span><span>BigQuery</span>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-head">
+            <div>
+              <h3>Practicante de Operaciones y Soporte TI</h3>
+              <p class="bento-org">ChileCompra · Santiago, Chile</p>
+            </div>
+            <span class="bento-date">May 2026 — Jun 2026</span>
+          </div>
+          <ul class="bento-list">
+            <li>Desplegué agentes corporativos de ciberseguridad (Sophos, Tenable-Nessus, Trellix) para cumplimiento institucional.</li>
+            <li>Resolví incidencias de software, hardware y conectividad mediante Jira Service Desk y TeamViewer.</li>
+            <li>Administré accesos a la red inalámbrica corporativa con Ubiquiti UniFi.</li>
+            <li>Redacté manuales técnicos y procedimientos operativos estándar (SOP).</li>
+          </ul>
+          <div class="tags">
+            <span>Sophos</span><span>Tenable-Nessus</span><span>Trellix</span><span>Jira Service Desk</span><span>UniFi</span>
+          </div>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-head">
+            <div>
+              <h3>Ejecutivo de Atención al Cliente y Gestión Operativa</h3>
+              <p class="bento-org">SAESA · Chile</p>
+            </div>
+            <span class="bento-date">2022 — 2023</span>
+          </div>
+          <ul class="bento-list">
+            <li>Gestioné requerimientos complejos en entornos de alta demanda.</li>
+            <li>Ejecuté procesos diarios de conciliación financiera y cierre de caja asegurando la integridad de los registros.</li>
+          </ul>
+          <div class="tags">
+            <span>Operaciones</span><span>Conciliación</span><span>Cierre de Caja</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="stack" class="section">
+      <p class="eyebrow">Herramientas y tecnologías</p>
+      <h2>Stack tecnológico</h2>
+      <p class="lead">
+        Tecnologías que he utilizado en producción, laboratorio y formación. Filtra por contexto para resaltar dónde he aplicado cada una.
+      </p>
+
+      <div id="stack-filters" class="filters" role="group" aria-label="Filtrar stack por origen">
+        <button class="filter-btn is-active" data-scope="all" type="button">Todas</button>
+        <button class="filter-btn" data-scope="work" type="button"><span class="dot-sm work"></span>Experiencia laboral</button>
+        <button class="filter-btn" data-scope="lab" type="button"><span class="dot-sm lab"></span>Proyectos / Lab</button>
+        <button class="filter-btn" data-scope="edu" type="button"><span class="dot-sm edu"></span>Formación y base</button>
+      </div>
+
+      <div class="stack-grid">
+        <article class="stack-card">
+          <div class="stack-head">
+            <h3>Cloud &amp; IaC</h3>
+            <p>Aprovisionamiento, identidades y redes</p>
+          </div>
+          <div class="pills">
+            <span class="pill" data-scopes="work">AWS (EC2, S3, RDS, IAM)</span>
+            <span class="pill" data-scopes="work">GCP (Compute, GKE, Cloud Run, IAP)</span>
+            <span class="pill" data-scopes="work">Azure Entra ID</span>
+            <span class="pill" data-scopes="work,lab">Terraform</span>
+            <span class="pill" data-scopes="work">Active Directory</span>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-head">
+            <h3>CI/CD &amp; Contenedores</h3>
+            <p>Entrega automatizada y empaquetado</p>
+          </div>
+          <div class="pills">
+            <span class="pill" data-scopes="work">Azure DevOps</span>
+            <span class="pill" data-scopes="work">AWS CodePipeline &amp; CodeCommit</span>
+            <span class="pill" data-scopes="work,lab">Git &amp; GitLab</span>
+            <span class="pill" data-scopes="work,lab">Docker</span>
+            <span class="pill" data-scopes="work,edu">Kubernetes</span>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-head">
+            <h3>Servidores, Backend &amp; Datos</h3>
+            <p>APIs, persistencia y diagnóstico</p>
+          </div>
+          <div class="pills">
+            <span class="pill" data-scopes="lab,edu">Java &amp; Spring Boot</span>
+            <span class="pill" data-scopes="work,lab">Linux &amp; Nginx / Apache</span>
+            <span class="pill" data-scopes="work">Windows Server &amp; IIS</span>
+            <span class="pill" data-scopes="work">SQL Server &amp; Oracle</span>
+            <span class="pill" data-scopes="work">PHP</span>
+          </div>
+        </article>
+
+        <article class="stack-card">
+          <div class="stack-head">
+            <h3>Observabilidad &amp; Seguridad</h3>
+            <p>Telemetría, scripts y cumplimiento</p>
+          </div>
+          <div class="pills">
+            <span class="pill" data-scopes="work">BigQuery &amp; Looker Studio</span>
+            <span class="pill" data-scopes="work">PowerShell &amp; Python</span>
+            <span class="pill" data-scopes="work">Sophos · Tenable-Nessus · Trellix</span>
+            <span class="pill" data-scopes="work">Jira Service Desk</span>
+            <span class="pill" data-scopes="work">Ubiquiti UniFi</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="proyectos" class="section">
+      <p class="eyebrow">Portafolio &amp; laboratorio</p>
+      <h2>Proyectos destacados</h2>
+      <p class="lead">Repositorios, arquitectura y casos técnicos de mi laboratorio y experiencia práctica.</p>
+      <div id="featured-project"></div>
+      <div id="projects-grid" class="grid"></div>
+    </section>
+
+    <section id="formacion" class="section">
+      <p class="eyebrow">Educación, certificaciones e idiomas</p>
+      <h2>Formación</h2>
+      <div class="bento-grid bento-grid--2">
+        <article class="bento-card">
+          <div class="bento-head">
+            <div>
+              <h3>Ingeniería en Informática (Titulado)</h3>
+              <p class="bento-org">Instituto Profesional Duoc UC · Santiago, Chile</p>
+            </div>
+            <span class="bento-date">2023 — 2026</span>
+          </div>
+          <p class="bento-subtitle">Certificaciones técnicas obtenidas</p>
+          <ul class="bento-list">
+            <li>Arquitectura y Calidad de Software</li>
+            <li>Programación y Modelado de Datos</li>
+            <li>Gestión y Análisis de Requerimientos</li>
+          </ul>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-head">
+            <div>
+              <h3>Idiomas y documentación técnica</h3>
+              <p class="bento-org">Comunicación y operación diaria</p>
+            </div>
+            <span class="bento-date">ES / EN</span>
+          </div>
+          <ul class="bento-list">
+            <li><strong>Español:</strong> Nativo.</li>
+            <li><strong>Inglés:</strong> Intermedio (B1) — lectura fluida de documentación cloud, proveedores IaC y troubleshooting técnico.</li>
+            <li>Experiencia redactando manuales técnicos y procedimientos operativos estándar (SOP).</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="cta-card">
+        <div class="cta-main">
+          <p class="eyebrow">Contacto directo</p>
+          <h2>Conversemos</h2>
+          <p class="lead">
+            Si buscas apoyo en operaciones DevOps, Multi-Cloud, automatización o desarrollo backend en Java, escríbeme directo por correo o descarga mi currículum.
+          </p>
+          <div class="actions">
+            <a
+              class="btn primary"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nic.cisternam@gmail.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Escribir un correo a nic.cisternam@gmail.com en Gmail"
+            >
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6Zm2 0v.4l6 4.5 6-4.5V6H6Zm12 2.88-5.4 4.05a1 1 0 0 1-1.2 0L6 8.88V18h12V8.88Z"/></svg>
+              nic.cisternam@gmail.com
+            </a>
+            <a class="btn ghost" href="./docs/cv_nc.pdf" download="Nicolas_Cisterna_Mena_CV.pdf">
+              <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.59l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 1 1 1.4-1.42l2.3 2.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/></svg>
+              Descargar CV (PDF)
+            </a>
+          </div>
+        </div>
+
+        <div class="cta-links">
+          <a class="link-card" href="https://www.linkedin.com/in/nicolascisterna01" target="_blank" rel="noopener noreferrer">
+            <span class="icon-badge" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M6.94 8.5H3.56V19.5h3.38V8.5ZM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92ZM20.44 13.02c0-2.79-1.49-4.09-3.48-4.09-1.6 0-2.32.88-2.72 1.5V8.5h-3.38c.04.96 0 11 0 11h3.38v-6.14c0-.33.02-.66.12-.89.27-.66.87-1.35 1.89-1.35 1.33 0 1.86 1.02 1.86 2.51V19.5h3.38v-6.48Z"/></svg>
+            </span>
+            <div>
+              <strong>LinkedIn</strong>
+              <span>Conectar y ver trayectoria</span>
+            </div>
+          </a>
+          <a class="link-card" href="https://github.com/niccisternam" target="_blank" rel="noopener noreferrer">
+            <span class="icon-badge" aria-hidden="true">
+              <svg class="ico" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.75.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.41.36.78 1.07.78 2.15v3.19c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+            </span>
+            <div>
+              <strong>GitHub</strong>
+              <span>@niccisternam</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Nicolás Cisterna Mena · Santiago, Chile</span>
+      <a href="#top">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

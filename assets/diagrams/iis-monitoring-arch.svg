@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" role="img" aria-label="Flujo de monitoreo de IIS y Application Pools hacia BigQuery y Data Studio vía GCP IAP">
+  <defs>
+    <marker id="arrow2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#60a5fa"/>
+    </marker>
+    <pattern id="grid2" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="#1e293b" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <rect width="800" height="450" fill="#0d131c"/>
+  <rect width="800" height="450" fill="url(#grid2)" opacity="0.55"/>
+
+  <text x="40" y="52" fill="#60a5fa" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="600">OBSERVABILITY PIPELINE · WINDOWS SERVER → GCP</text>
+  <text x="40" y="76" fill="#8b9bb0" font-family="system-ui, -apple-system, sans-serif" font-size="13">Monitoreo de encolamiento IIS &amp; Application Pools con acceso seguro sin IP pública</text>
+
+  <!-- Step 1 -->
+  <rect x="40" y="138" width="154" height="164" rx="12" fill="#111720" stroke="#334155" stroke-width="1.5"/>
+  <text x="117" y="172" text-anchor="middle" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="11">SOURCE</text>
+  <text x="117" y="206" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Windows Server</text>
+  <text x="117" y="232" text-anchor="middle" fill="#8b9bb0" font-family="system-ui, sans-serif" font-size="12">IIS &amp; App Pools</text>
+  <rect x="60" y="254" width="114" height="26" rx="6" fill="#17202c" stroke="#243244"/>
+  <text x="117" y="271" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11">PowerShell</text>
+
+  <line x1="194" y1="220" x2="228" y2="220" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Step 2 -->
+  <rect x="236" y="138" width="150" height="164" rx="12" fill="#111720" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="311" y="172" text-anchor="middle" fill="#60a5fa" font-family="ui-monospace, monospace" font-size="11">SECURE ACCESS</text>
+  <text x="311" y="206" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="15" font-weight="600">GCP IAP</text>
+  <text x="311" y="232" text-anchor="middle" fill="#8b9bb0" font-family="system-ui, sans-serif" font-size="12">Túnel seguro</text>
+  <rect x="256" y="254" width="110" height="26" rx="6" fill="#17202c" stroke="#243244"/>
+  <text x="311" y="271" text-anchor="middle" fill="#93c5fd" font-family="ui-monospace, monospace" font-size="11">Payload JSON</text>
+
+  <line x1="386" y1="220" x2="420" y2="220" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Step 3 -->
+  <rect x="428" y="138" width="150" height="164" rx="12" fill="#111720" stroke="#334155" stroke-width="1.5"/>
+  <text x="503" y="172" text-anchor="middle" fill="#34d399" font-family="ui-monospace, monospace" font-size="11">STORAGE</text>
+  <text x="503" y="206" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="15" font-weight="600">BigQuery</text>
+  <text x="503" y="232" text-anchor="middle" fill="#8b9bb0" font-family="system-ui, sans-serif" font-size="12">Ingesta histórica</text>
+  <rect x="448" y="254" width="110" height="26" rx="6" fill="#17202c" stroke="#243244"/>
+  <text x="503" y="271" text-anchor="middle" fill="#86efac" font-family="ui-monospace, monospace" font-size="11">Queue Metrics</text>
+
+  <line x1="578" y1="220" x2="612" y2="220" stroke="#60a5fa" stroke-width="2" marker-end="url(#arrow2)"/>
+
+  <!-- Step 4 -->
+  <rect x="620" y="138" width="140" height="164" rx="12" fill="#111720" stroke="#334155" stroke-width="1.5"/>
+  <text x="690" y="172" text-anchor="middle" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="11">DASHBOARD</text>
+  <text x="690" y="206" text-anchor="middle" fill="#e6edf3" font-family="system-ui, sans-serif" font-size="15" font-weight="600">Data Studio</text>
+  <text x="690" y="232" text-anchor="middle" fill="#8b9bb0" font-family="system-ui, sans-serif" font-size="12">Estado en vivo</text>
+  <rect x="638" y="254" width="104" height="26" rx="6" fill="#17202c" stroke="#243244"/>
+  <text x="690" y="271" text-anchor="middle" fill="#fde68a" font-family="ui-monospace, monospace" font-size="11">Looker Studio</text>
+
+  <text x="40" y="388" fill="#64748b" font-family="ui-monospace, monospace" font-size="11">Caso técnico implementado en entorno productivo · Sector público</text>
+</svg>

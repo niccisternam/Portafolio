@@ -1,0 +1,35 @@
+[
+  {
+    "featured": true,
+    "status": "En desarrollo",
+    "category": "Backend Java · Lab",
+    "title": "task-api (Spring Boot 4.2.x & Java 25)",
+    "summary": "API REST organizada por funcionalidad (Controller, Service, Repository y DTOs con record), configuración YAML, Spring Actuator y preparación para Docker multi-stage y GitLab CI.",
+    "image": "./assets/diagrams/task-api-arch.svg",
+    "stack": ["Java 25", "Spring Boot", "Maven", "Docker", "GitLab CI"],
+    "repoUrl": "https://github.com/niccisternam/task-api",
+    "demoUrl": ""
+  },
+  {
+    "featured": false,
+    "status": "Caso documentado",
+    "category": "Observabilidad · Multi-Cloud",
+    "title": "Monitoreo IIS & Application Pools (GCP IAP → BigQuery)",
+    "summary": "Extracción de métricas de encolamiento en JSON vía PowerShell sobre Windows Server con acceso seguro por GCP IAP, ingesta en BigQuery y visualización en Looker / Data Studio.",
+    "image": "./assets/diagrams/iis-monitoring-arch.svg",
+    "stack": ["PowerShell", "Windows Server", "GCP IAP", "BigQuery", "Looker Studio"],
+    "repoUrl": "",
+    "demoUrl": ""
+  },
+  {
+    "featured": false,
+    "status": "Repositorio",
+    "category": "Aplicación Web",
+    "title": "Sistema Web — Documentos Tributarios",
+    "summary": "Sistema web orientado al procesamiento inteligente y centralización de documentos tributarios.",
+    "image": "",
+    "stack": ["Aplicación Web", "Procesamiento de documentos", "Centralización"],
+    "repoUrl": "https://github.com/niccisternam/Sistema-Web-para-el-Procesamiento-Inteligente-y-Centralizaci-n-de-Documentos-Tributarios",
+    "demoUrl": ""
+  }
+]

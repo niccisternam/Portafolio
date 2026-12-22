@@ -1,13 +1,21 @@
-# 🚀 Portafolio Personal 
+# Portafolio — Nicolás Cisterna Mena
 
-Bienvenido a mi repositorio. Aquí puedes encontrar el código de mi página web personal y los proyectos en los que he trabajado.
+Sitio estático personal de **Nicolás Cisterna Mena**, Ingeniero en Informática enfocado en DevOps, entornos Multi-Cloud (AWS, GCP y Azure), infraestructura como código y desarrollo backend en Java.
 
-## 🔗 Ver sitio web
-Puedes visitar mi portafolio aquí: 
+## Sitio publicado
 
+Disponible en GitHub Pages: `https://niccisternam.github.io/Portafolio/` (o `https://niccisternam.github.io/` si se renombra el repositorio).
 
-## 🛠️ Tecnologías
-* HTML5
-* CSS3
-* JavaScript
+## Stack
 
+- HTML5 semántico
+- CSS3 con variables para tema oscuro y claro
+- JavaScript nativo (ES Modules) sin dependencias externas ni bundlers
+
+## Vista previa local
+
+```bash
+python3 -m http.server 8000
+```
+
+Abrir `http://localhost:8000` en el navegador.
