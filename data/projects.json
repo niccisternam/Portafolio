@@ -4,7 +4,11 @@
     "status": "En desarrollo",
     "category": "Backend Java · Lab",
     "title": "task-api (Spring Boot 4.2.x & Java 25)",
-    "summary": "API REST organizada por funcionalidad (Controller, Service, Repository y DTOs con record), configuración YAML, Spring Actuator y preparación para Docker multi-stage y GitLab CI.",
+    "summary": "API REST organizada por funcionalidad para gestión de tareas, diseñada con foco en mantenibilidad, observabilidad y despliegue reproducible.",
+    "highlights": [
+      "Estructura por capas (Controller, Service, Repository) y DTOs inmutables con Java record.",
+      "Configuración desacoplada en YAML, endpoints de salud con Spring Actuator y empaquetado Docker multi-stage con GitLab CI."
+    ],
     "image": "./assets/diagrams/task-api-arch.svg",
     "stack": ["Java 25", "Spring Boot", "Maven", "Docker", "GitLab CI"],
     "repoUrl": "https://github.com/niccisternam/task-api",
@@ -15,7 +19,11 @@
     "status": "Caso documentado",
     "category": "Observabilidad · Multi-Cloud",
     "title": "Monitoreo IIS & Application Pools (GCP IAP → BigQuery)",
-    "summary": "Extracción de métricas de encolamiento en JSON vía PowerShell sobre Windows Server con acceso seguro por GCP IAP, ingesta en BigQuery y visualización en Looker / Data Studio.",
+    "summary": "Pipeline de telemetría implementado en entorno productivo para detectar encolamiento de servicios IIS en Windows Server.",
+    "highlights": [
+      "Acceso remoto seguro sin exponer IP pública mediante túneles GCP IAP.",
+      "Extracción de métricas en JSON con PowerShell, ingesta histórica en BigQuery y visualización en Looker Studio."
+    ],
     "image": "./assets/diagrams/iis-monitoring-arch.svg",
     "stack": ["PowerShell", "Windows Server", "GCP IAP", "BigQuery", "Looker Studio"],
     "repoUrl": "",
@@ -26,7 +34,11 @@
     "status": "Repositorio",
     "category": "Aplicación Web · SQL",
     "title": "Sistema Web — Documentos Tributarios",
-    "summary": "Sistema web para el procesamiento inteligente y centralización de documentos tributarios, con gestión de identidad y acceso, lotes de procesamiento, extracción y revisión validada.",
+    "summary": "Plataforma web para la centralización y el procesamiento inteligente de documentos tributarios de microempresas.",
+    "highlights": [
+      "Modelo relacional en 3 dominios: identidad y auditoría de seguridad, procesamiento por lotes e intentos, y extracción.",
+      "Ciclo de revisión humana y ajuste de líneas para validar campos extraídos antes de consolidarlos."
+    ],
     "image": "./assets/diagrams/documentos-tributarios-arch.svg",
     "stack": ["Aplicación Web", "SQL", "Procesamiento Documental", "Extracción & Revisión"],
     "repoUrl": "https://github.com/niccisternam/Sistema-Web-para-el-Procesamiento-Inteligente-y-Centralizaci-n-de-Documentos-Tributarios",

@@ -759,9 +759,34 @@ h3 {
 }
 
 .card-summary {
-  margin: 0.25rem 0 1rem;
+  margin: 0.25rem 0 0.75rem;
   font-size: 0.91rem;
   color: var(--muted);
+}
+
+.project-highlights {
+  margin: 0 0 0.95rem;
+  padding-left: 1.1rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.project-highlights li + li {
+  margin-top: 0.35rem;
+}
+
+.project-highlights li::marker {
+  color: var(--accent);
+}
+
+.credential-wrap {
+  margin-top: auto;
+  padding-top: 0.55rem;
+}
+
+.btn-copy.is-copied {
+  border-color: var(--c-lab);
+  color: var(--c-lab);
 }
 
 .card .links {

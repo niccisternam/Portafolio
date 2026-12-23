@@ -4,7 +4,7 @@ Sitio estático personal de **Nicolás Cisterna Mena**, Ingeniero en Informátic
 
 ## Sitio publicado
 
-Disponible en GitHub Pages: `https://niccisternam.github.io/Portafolio/` (o `https://niccisternam.github.io/` si se renombra el repositorio).
+Disponible en GitHub Pages: [https://niccisternam.github.io/](https://niccisternam.github.io/)
 
 ## Stack
 

@@ -2,6 +2,7 @@ const themeToggle = document.querySelector("#theme-toggle");
 const stackFilters = document.querySelector("#stack-filters");
 const featuredEl = document.querySelector("#featured-project");
 const gridEl = document.querySelector("#projects-grid");
+const copyEmailBtn = document.querySelector("#copy-email-btn");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImg = document.querySelector("#lightbox-img");
 const lightboxTitle = document.querySelector("#lightbox-title");
@@ -90,6 +91,19 @@ function createPills(stack) {
     wrap.appendChild(pill);
   }
   return wrap;
+}
+
+function createHighlights(highlights) {
+  if (!Array.isArray(highlights) || highlights.length === 0) return null;
+  const list = document.createElement("ul");
+  list.className = "project-highlights";
+  for (const item of highlights) {
+    if (typeof item !== "string" || !item.trim()) continue;
+    const li = document.createElement("li");
+    li.textContent = item;
+    list.appendChild(li);
+  }
+  return list.childElementCount ? list : null;
 }
 
 function createSvgIcon(pathD) {
@@ -266,7 +280,12 @@ function buildFeaturedCard(project) {
   summary.className = "card-summary";
   summary.textContent = project.summary || "";
 
-  body.append(eyebrow, heading, summary, createPills(project.stack));
+  body.append(eyebrow, heading, summary);
+
+  const highlights = createHighlights(project.highlights);
+  if (highlights) body.appendChild(highlights);
+
+  body.appendChild(createPills(project.stack));
 
   const links = createLinks(project);
   if (links) body.appendChild(links);
@@ -304,7 +323,12 @@ function buildProjectCard(project) {
   summary.className = "card-summary";
   summary.textContent = project.summary || "";
 
-  article.append(eyebrow, heading, summary, createPills(project.stack));
+  article.append(eyebrow, heading, summary);
+
+  const highlights = createHighlights(project.highlights);
+  if (highlights) article.appendChild(highlights);
+
+  article.appendChild(createPills(project.stack));
 
   const links = createLinks(project);
   if (links) article.appendChild(links);
@@ -374,6 +398,36 @@ function initNavScrollSpy() {
 
   sections.forEach((s) => observer.observe(s));
 }
+
+let copyTimer = null;
+copyEmailBtn?.addEventListener("click", async () => {
+  const email = copyEmailBtn.dataset.email || "nic.cisternam@gmail.com";
+  const labelEl = copyEmailBtn.querySelector(".copy-label");
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(email);
+    } else {
+      const ta = document.createElement("textarea");
+      ta.value = email;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    }
+    copyEmailBtn.classList.add("is-copied");
+    if (labelEl) labelEl.textContent = "Copiado ✓";
+    clearTimeout(copyTimer);
+    copyTimer = setTimeout(() => {
+      copyEmailBtn.classList.remove("is-copied");
+      if (labelEl) labelEl.textContent = "Copiar correo";
+    }, 1800);
+  } catch {
+    window.location.href = `mailto:${email}`;
+  }
+});
 
 initNavScrollSpy();
 loadProjects();
