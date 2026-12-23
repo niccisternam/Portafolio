@@ -108,17 +108,36 @@ button:focus-visible {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
-  font-weight: 700;
+  gap: 0.6rem;
+  font-weight: 600;
   letter-spacing: -0.01em;
   white-space: nowrap;
 }
 
-.brand-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
+.brand-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: var(--accent);
+  box-shadow: var(--shadow);
+  transition: border-color 0.15s ease;
+}
+
+.brand:hover .brand-badge {
+  border-color: var(--accent);
+}
+
+.brand-handle {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.88rem;
+  color: var(--text);
 }
 
 .nav-right {
@@ -139,8 +158,14 @@ button:focus-visible {
   transition: color 0.15s ease;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.is-active {
   color: var(--text);
+}
+
+.nav-links a.is-active {
+  color: var(--accent);
+  font-weight: 600;
 }
 
 .theme-toggle {
@@ -850,18 +875,55 @@ h3 {
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 1rem;
+  align-items: center;
+  gap: 0.65rem;
 }
 
-.links a {
-  color: var(--accent);
+.repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface-sub);
+  color: var(--text);
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: 0.84rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
-.links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 3px;
+.repo-link .ico {
+  color: var(--accent);
+}
+
+.repo-link .ext-arrow {
+  font-size: 0.85em;
+  color: var(--muted);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.repo-link:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.repo-link:hover .ext-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
+}
+
+.repo-private {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--muted);
+  padding: 0.35rem 0.7rem;
+  border-radius: 8px;
+  border: 1px dashed var(--border);
 }
 
 .site-footer {

@@ -92,30 +92,69 @@ function createPills(stack) {
   return wrap;
 }
 
+function createSvgIcon(pathD) {
+  const ns = "http://www.w3.org/2000/svg";
+  const svg = document.createElementNS(ns, "svg");
+  svg.setAttribute("class", "ico");
+  svg.setAttribute("viewBox", "0 0 24 24");
+  svg.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(ns, "path");
+  path.setAttribute("fill", "currentColor");
+  path.setAttribute("d", pathD);
+  svg.appendChild(path);
+  return svg;
+}
+
+const ICON_PATHS = {
+  github:
+    "M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.11.79-.25.79-.56v-2.16c-3.22.7-3.9-1.37-3.9-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.57-.29-5.27-1.28-5.27-5.72 0-1.26.45-2.3 1.2-3.11-.12-.29-.52-1.47.11-3.07 0 0 .98-.31 3.2 1.19a11.1 11.1 0 0 1 5.83 0c2.22-1.5 3.2-1.19 3.2-1.19.63 1.6.23 2.78.11 3.07.75.81 1.2 1.85 1.2 3.11 0 4.45-2.71 5.43-5.29 5.72.41.36.78 1.07.78 2.15v3.19c0 .31.21.68.8.56A11.5 11.5 0 0 0 12 .5Z",
+  external:
+    "M14 3h7v7h-2V6.41l-9.29 9.3-1.42-1.42 9.3-9.29H14V3ZM5 5h6v2H7v10h10v-4h2v6H5V5Z",
+  lock:
+    "M17 10h-1V7a4 4 0 0 0-8 0v3H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2Zm-7-3a2 2 0 1 1 4 0v3h-4V7Z",
+};
+
+function createRepoAnchor(href, label, iconPath) {
+  const a = document.createElement("a");
+  a.className = "repo-link";
+  a.href = href;
+  a.target = "_blank";
+  a.rel = "noopener noreferrer";
+
+  const text = document.createElement("span");
+  text.textContent = label;
+
+  const arrow = document.createElement("span");
+  arrow.className = "ext-arrow";
+  arrow.setAttribute("aria-hidden", "true");
+  arrow.textContent = "↗";
+
+  a.append(createSvgIcon(iconPath), text, arrow);
+  return a;
+}
+
 function createLinks(project) {
   const repoUrl = sanitizeHttpUrl(project.repoUrl);
   const demoUrl = sanitizeHttpUrl(project.demoUrl);
-  if (!repoUrl && !demoUrl) return null;
 
   const links = document.createElement("div");
   links.className = "links";
 
   if (repoUrl) {
-    const a = document.createElement("a");
-    a.href = repoUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = "Código / GitHub";
-    links.appendChild(a);
+    links.appendChild(createRepoAnchor(repoUrl, "Ver repositorio en GitHub", ICON_PATHS.github));
   }
 
   if (demoUrl) {
-    const a = document.createElement("a");
-    a.href = demoUrl;
-    a.target = "_blank";
-    a.rel = "noopener noreferrer";
-    a.textContent = "Demo";
-    links.appendChild(a);
+    links.appendChild(createRepoAnchor(demoUrl, "Ver demo en vivo", ICON_PATHS.external));
+  }
+
+  if (!repoUrl && !demoUrl) {
+    const note = document.createElement("span");
+    note.className = "repo-private";
+    const text = document.createElement("span");
+    text.textContent = "Caso productivo · Repositorio privado";
+    note.append(createSvgIcon(ICON_PATHS.lock), text);
+    links.appendChild(note);
   }
 
   return links;
@@ -300,4 +339,41 @@ async function loadProjects() {
   }
 }
 
+function initNavScrollSpy() {
+  const navLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'));
+  if (!navLinks.length || typeof IntersectionObserver === "undefined") return;
+
+  const linkById = new Map();
+  const sections = [];
+  for (const link of navLinks) {
+    const id = link.getAttribute("href").slice(1);
+    const section = document.getElementById(id);
+    if (section) {
+      linkById.set(id, link);
+      sections.push(section);
+    }
+  }
+
+  const setActive = (id) => {
+    for (const [key, link] of linkById.entries()) {
+      link.classList.toggle("is-active", key === id);
+    }
+  };
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (visible.length > 0) {
+        setActive(visible[0].target.id);
+      }
+    },
+    { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+  );
+
+  sections.forEach((s) => observer.observe(s));
+}
+
+initNavScrollSpy();
 loadProjects();
